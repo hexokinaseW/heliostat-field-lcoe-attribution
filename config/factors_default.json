@@ -1,0 +1,38 @@
+{
+  "_comment": "因子开关与物理参数. 2026-10-04 标定: 疲劳/蠕变系数改为 Haynes 230 官方数据表最小二乘拟合 (scripts/fit_haynes230.py); Ramberg-Osgood Kp/np 仍为占位 (无公开循环应力-应变数据), 其余见各项 _source.",
+  "wind": {
+    "_enable": "开风因子时启用",
+    "points": [[0, 0.0], [10, 0.5], [20, 2.0]],
+    "stow_cost_curve": [[6, 0.48], [8, 0.52], [10, 0.60], [15, 0.91], [20, 1.00]],
+    "weibull_k": 2.0,
+    "_source": "成本曲线 2026-10-04 方向修正: Emes et al. 2015 (Solar Energy 115:441-451) 20->10 m/s 降成本 40%, 15->10 降 34% -> v=20 基准 1.00, v=10 取 0.60, v=15 取 0.91; 旧曲线方向写反. 可用率: Weibull k=2.0, c 由场址 wind_mean_ms 反解, A(v_stow)=1-exp(-(v/c)^k). sigma_wind 量级锚点: Blume et al. 2020 (Solar Energy 212:297-308) 0.44 mrad RMS"
+  },
+  "soiling": {
+    "rate_per_day": 0.003,
+    "rho_clean": 0.95,
+    "clean_interval_days": 14,
+    "_source": "典型干沙漠站点日均反射率损失 0.2-0.5%/day (Conceição et al. 2023, Solar Energy 262:111812); 清洗排程优化增益 ~5% (Ashley et al. 2019, Applied Energy 235:653-660)"
+  },
+  "stress": {
+    "K_th": 1.0,
+    "nu": 0.31,
+    "Kp": 900e6,
+    "np_": 0.15,
+    "sigma_pressure_MPa": 8.0,
+    "_source": "E(T)/alpha(T) 已内嵌 Haynes 230 官方插值表 (stress.py); Kp/np (Ramberg-Osgood) 无公开数据, 占位待标定"
+  },
+  "fatigue_spectrum": {
+    "mode": "real_surfrad",
+    "data_dir": "data",
+    "grid_path": "results/damage_grid.json",
+    "k_th": 1.2,
+    "_source": "2026-10-05: 真实谱损伤通道 (damage_real.py). mode=real_surfrad 用 SURFRAD Desert Rock 2023 每月1/11/21日分钟级实测DNI (年积分缩放到场址Hottel口径); mode=design_day 回退旧平滑代理. K_th=1.2 标定到 UC3M 实测谱寿命 27.8-45 年 (Laporte-Azcué 2022 RSER154:111905); 蠕变占主导与 UC3M 一致; ASME 裕度视为被 K_th 标定吸收"
+  },
+  "fatigue_curve": {
+    "_comment": "log10 N = A - B*log10(deps_in %); log10 t_R[h] = a0 - a1*log10(sigma_MPa) + a2*1000/T_K. 2026-10-04 标定: Haynes 230 官方 brochure 数据最小二乘 (scripts/fit_haynes230.py, 疲劳 RMSE 0.198 dex @649C, 蠕变 RMSE 0.088 dex 三温度 12 点). 设计裕度 (N/4, 应变x2, UC3M/ASME NH 口径) 在使用侧另行施加.",
+    "fatigue": {"A": 3.3683, "B": 4.2358},
+    "creep": {"a0": -0.2716, "a1": 7.3073, "a2": 19.3829},
+    "D_allow": 1.0,
+    "creep_T_threshold_C": 480.0
+  }
+}

@@ -1,0 +1,11 @@
+effect,type,value
+wind,main,-0.006095646108808805
+soiling,main,0.000641603681180769
+storage,main,-0.004390763193582711
+fatigue,main,0.0
+windxsoiling,interaction,0.00010693446361710601
+windxstorage,interaction,0.00025108720808468543
+windxfatigue,interaction,0.0
+soilingxstorage,interaction,-0.00012115068139430252
+soilingxfatigue,interaction,0.0
+storagexfatigue,interaction,0.0

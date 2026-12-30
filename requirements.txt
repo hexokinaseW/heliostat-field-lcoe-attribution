@@ -1,0 +1,5 @@
+numpy
+scipy
+pandas
+matplotlib
+# 可选: PySAM (SAM 系统层适配), SALib (Sobol 灵敏度升级)

@@ -1,0 +1,18 @@
+{
+  "_comment": "塔式电站全链成本. 2026-10-04 标定: 塔改用 SAM/SolarPILOT 指数模型 C=3e6*exp(0.0113*h_eff), h_eff=H_tower-h_rec/2+h_hel/2 (Wagner & Wendelin 2018, Solar Energy 171:185-196; NREL 成本模型 57625). 旧线性模型 12000$/m 在 180 m 处低估约 10 倍. 定日镜 140$/m2 (NREL Turchi 2019/Emes 2021 综述); TES 27$/kWh-th, 发电岛 1200$/kWe (SAM 2012 默认).",
+  "heliostat_usd_m2": 140.0,
+  "tower_fixed_usd": 3.0e6,
+  "tower_exp_per_m": 0.0113,
+  "receiver_usd_kWth": 150.0,
+  "tes_usd_kWh": 27.0,
+  "pb_usd_kWe": 1200.0,
+  "land_usd_m2": 3.0,
+  "receiver_replace_usd": 18e6,
+  "_source": {
+    "heliostat_usd_m2": "NREL Turchi 2019 / Emes et al. 2021 Solar Energy 225:60-82 综述值; DOE 2030 目标 50$/m2",
+    "tower": "SAM/SolarPILOT 标准: C_tower=3e6*exp(0.0113*h_eff), 180m 塔约 22.9M$",
+    "tes_usd_kWh": "SAM 2012 默认 27 $/kWh-th (NREL 57625)",
+    "pb_usd_kWe": "SAM 2012 默认 1200 $/kWe (NREL 57625)",
+    "receiver_replace_usd": "按 receiver_usd_kWth x 120 MWth 取整 (与更换口径一致)"
+  }
+}
